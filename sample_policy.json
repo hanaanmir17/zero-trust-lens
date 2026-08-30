@@ -1,0 +1,18 @@
+{
+  "identities": [
+    {"name":"Maya","role":"employee","device_trusted":true,"zone":"corp"},
+    {"name":"Rohan","role":"contractor","device_trusted":false,"zone":"guest"},
+    {"name":"Nina","role":"finance","device_trusted":true,"zone":"corp"}
+  ],
+  "services": [
+    {"name":"support-portal","tier":"internal"},
+    {"name":"finance-api","tier":"restricted"},
+    {"name":"wiki","tier":"internal"}
+  ],
+  "rules": [
+    {"name":"employees-to-wiki","effect":"allow","roles":["employee","finance"],"services":["wiki"],"zones":["corp"],"require_trusted_device":true},
+    {"name":"support-access","effect":"allow","roles":["employee","contractor"],"services":["support-portal"],"zones":["corp","guest"],"require_trusted_device":false},
+    {"name":"finance-team-api","effect":"allow","roles":["finance"],"services":["finance-api"],"zones":["corp"],"require_trusted_device":true},
+    {"name":"block-contractors-finance","effect":"deny","roles":["contractor"],"services":["finance-api"],"zones":["*"],"require_trusted_device":false}
+  ]
+}
