@@ -9,6 +9,7 @@ It reads a small JSON model of identities, services and access rules, then highl
 - Evaluates identity-to-service reachability
 - Supports role, device-trust and network-zone conditions
 - Flags wildcard rules and broad access
+- Flags rules that open a `restricted` tier service to untrusted devices
 - Explains which rule allowed or denied a path
 - Produces a matrix that can be exported as JSON
 - Written in Go with no third-party dependencies
@@ -17,6 +18,12 @@ It reads a small JSON model of identities, services and access rules, then highl
 
 ```bash
 go run . -policy sample_policy.json
+```
+
+## Test
+
+```bash
+go test ./...
 ```
 
 ## Example question

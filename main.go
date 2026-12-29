@@ -89,8 +89,12 @@ func findings(policy Policy) []string {
 		if contains(rule.Roles, "*") && contains(rule.Services, "*") && strings.EqualFold(rule.Effect, "allow") {
 			out = append(out, fmt.Sprintf("rule %q allows every role to every service", rule.Name))
 		}
-		if strings.EqualFold(rule.Effect, "allow") && !rule.RequireTrusted && contains(rule.Services, "finance-api") {
-			out = append(out, fmt.Sprintf("rule %q allows finance-api access without requiring a trusted device", rule.Name))
+		if strings.EqualFold(rule.Effect, "allow") && !rule.RequireTrusted {
+			for _, service := range policy.Services {
+				if strings.EqualFold(service.Tier, "restricted") && contains(rule.Services, service.Name) {
+					out = append(out, fmt.Sprintf("rule %q allows %s access without requiring a trusted device", rule.Name, service.Name))
+				}
+			}
 		}
 	}
 	sort.Strings(out)
